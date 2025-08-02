@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivational To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+  <h1>Motivational To-Do</h1>
+  <div class="quote" id="quote"></div>
+
+  <div class="row">
+    <label>Task</label>
+    <input type="text" id="taskInput" placeholder="Enter a task">
+  </div>
+  <div class="row">
+    <label>Category</label>
+    <select id="category">
+      <option value="Maths">Maths</option>
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+    </select>
+  </div>
+  <div class="row">
+    <label>Deadline</label>
+    <input type="date" id="deadline">
+  </div>
+  <button onclick="addTask()">Add Task</button>
+
+  <div class="row">
+    <label>Search by Date</label>
+    <input type="date" id="searchDate" oninput="renderTasks()">
+  </div>
+
+  <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+  <button onclick="openPanel()">Edit Rewards & Punishments</button>
+  <button onclick="openModal()">View Streak Graph</button>
+
+  <!-- Main and sidebar -->
+  <div style="display:flex; gap:20px; margin-top:20px;">
+    <div style="flex:2;">
+      <div id="tasksContainer"></div>
+    </div>
+    <div style="flex:1; background:#fafafa; padding:10px; border-radius:10px;">
+      <h3 id="todayHeading"></h3>
+      <ul id="todayTasks"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel">
+  <div class="panel-content">
+    <span class="close" onclick="closePanel()">×</span>
+    <h3>Edit Rewards</h3>
+    <ul id="rewardList"></ul>
+    <input type="text" id="newReward" placeholder="New reward">
+    <button onclick="addCustomItem('reward')">Add Reward</button>
+    <h3>Edit Punishments</h3>
+    <ul id="punishmentList"></ul>
+    <input type="text" id="newPunishment" placeholder="New punishment">
+    <button onclick="addCustomItem('punishment')">Add Punishment</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <h3>Weekly Streak History</h3>
+    <canvas id="streakChart" width="300" height="200"></canvas>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
